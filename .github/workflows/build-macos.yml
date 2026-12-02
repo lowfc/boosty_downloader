@@ -22,7 +22,9 @@ jobs:
         uses: astral-sh/setup-uv@v6
 
       - name: Build app
-        run: uv run flet build macos --yes --verbose
+        run: |
+          uv run --locked flet --version
+          uv run --locked flet build macos --yes --verbose
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
