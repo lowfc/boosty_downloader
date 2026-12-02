@@ -34,7 +34,8 @@ jobs:
       - name: Build app
         shell: bash
         run: |
-          uv run flet build linux --yes --verbose
+          uv run --locked flet --version
+          uv run --locked flet build linux --yes --verbose
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
