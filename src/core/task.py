@@ -247,17 +247,18 @@ class Task:
                     )
 
             elif (
-                isinstance(media, BoostyFileDto) and settings.need_download_files
+                isinstance(media, BoostyFileDto)
+                and settings.need_download_files
+                and post_info.signed_query
             ):  # file
-                if post_info.signed_query:
-                    self._total_weight += media.size
-                    path = post_path / validate_windows_dir_name(media.title)
-                    download_items.append(
-                        FinalDownloadTaskDto(
-                            final_url=sign_url(media.url, post_info.signed_query),
-                            save_path=path,
-                        )
+                self._total_weight += media.size
+                path = post_path / validate_windows_dir_name(media.title)
+                download_items.append(
+                    FinalDownloadTaskDto(
+                        final_url=sign_url(media.url, post_info.signed_query),
+                        save_path=path,
                     )
+                )
 
         return download_items
 
